@@ -1,137 +1,116 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <title>量子算法咨询 | 可运行 · 可复现</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="量子算法咨询、论文复现与定制开发，专注可运行、可复现的量子算法实现。" />
-  <style>
-    /* --- 全局 --- */
-    body {
-      font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
-      margin: 0;
-      background: #f0f2f5;
-      color: #1e1e2f;
-      line-height: 1.8;
-      scroll-behavior: smooth;
-    }
-    a { text-decoration: none; color: inherit; }
-    h1,h2,h3 { margin:0; }
-    ul, ol { padding-left: 20px; }
-    li { margin-bottom: 8px; }
+<meta charset="UTF-8">
+<title>量子算法咨询 | 可运行 · 可复现 · 工程化</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="量子算法咨询、论文复现与定制开发，专注可运行、可复现、工程化的量子算法实现。">
+<style>
+/* --- 全局 --- */
+body {
+  font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  margin:0; background:#f0f2f5; color:#1e1e2f; line-height:1.8; scroll-behavior: smooth;
+}
+a { text-decoration:none; color:inherit; }
+h1,h2,h3 { margin:0; }
+ul,ol { padding-left:20px; }
+li { margin-bottom:8px; }
 
-    /* --- 导航 --- */
-    nav {
-      position: fixed;
-      top:0; left:0; right:0;
-      display: flex; justify-content: center; gap: 25px;
-      background: rgba(255,255,255,0.95);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-      padding: 14px 0;
-      z-index: 1000;
-      font-weight: 500;
-    }
-    nav a { color:#1e40af; transition:0.3s; }
-    nav a:hover { color:#4338ca; }
+/* --- 固定导航 --- */
+nav {
+  position: fixed; top:0; left:0; right:0;
+  display:flex; justify-content:center; gap:25px;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  padding:14px 0; z-index:1000; font-weight:500;
+}
+nav a { color:#1e40af; transition:0.3s; }
+nav a:hover { color:#4338ca; }
 
-    /* --- 头部 --- */
-    header {
-      text-align: center;
-      padding: 140px 20px 80px;
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-      color: #fff;
-    }
-    header h1 { font-size: 48px; margin-bottom: 20px; }
-    header p { font-size: 18px; max-width: 700px; margin:auto; line-height:1.6; }
+/* --- 头部 --- */
+header {
+  text-align:center; padding:140px 20px 80px;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  color:#fff;
+}
+header h1 { font-size:48px; margin-bottom:20px; }
+header p { font-size:18px; max-width:700px; margin:auto; line-height:1.6; }
+.hero-box {
+  background: rgba(255,255,255,0.1);
+  padding: 22px 28px; margin-top:30px;
+  border-left:6px solid #fff; border-radius:8px; font-size:16px;
+}
 
-    .hero-box {
-      background: rgba(255,255,255,0.1);
-      padding: 22px 28px;
-      margin-top:30px;
-      border-left: 6px solid #fff;
-      border-radius: 8px;
-      font-size:16px;
-    }
+/* --- 分区 --- */
+section {
+  max-width:960px; margin:auto; padding:80px 20px 60px;
+}
+section h2 { font-size:32px; color:#1e3a8a; margin-bottom:25px; }
 
-    /* --- 分区 --- */
-    section {
-      max-width: 960px;
-      margin:auto;
-      padding: 80px 20px 60px;
-    }
-    section h2 { font-size:32px; color:#1e3a8a; margin-bottom:25px; }
+/* --- 高级卡片 --- */
+.card {
+  background:#fff; border-radius:12px; padding:28px 32px; margin-bottom:30px;
+  position:relative; overflow:hidden; cursor:default;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.card::before {
+  content:""; position:absolute; top:-50%; left:-50%;
+  width:200%; height:200%;
+  background: linear-gradient(45deg,#4f46e5,#6366f1,#4338ca,#4f46e5);
+  background-size: 400% 400%; filter: blur(30px); opacity:0; transition:opacity 0.5s ease; z-index:0;
+}
+.card:hover::before { opacity:0.3; animation: gradientMove 6s linear infinite; }
+@keyframes gradientMove {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+.card:hover { transform: translateY(-8px) scale(1.02); box-shadow:0 15px 35px rgba(0,0,0,0.2); }
+.card h3, .card p, .card ul { position:relative; z-index:1; }
 
-    /* --- 卡片 --- */
-    .card {
-      background:#fff;
-      border-radius:10px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-      padding: 25px 28px;
-      margin-bottom:25px;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+/* --- 按钮 --- */
+.btn {
+  display:inline-block; background:#4f46e5; color:#fff;
+  padding:12px 24px; border-radius:8px; font-weight:500;
+  margin-top:15px; transition:0.3s;
+}
+.btn:hover { background:#3730a3; transform:translateY(-2px); }
 
-    /* --- 表格 --- */
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      background:#fff;
-      border-radius: 10px;
-      overflow:hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      margin-top:20px;
-    }
-    th, td { padding:12px; text-align:left; border-bottom:1px solid #ddd; }
-    th { background:#4338ca; color:#fff; }
+/* --- 页脚 --- */
+footer { text-align:center; padding:50px 20px; color:#666; font-size:14px; }
 
-    /* --- 按钮 --- */
-    .btn {
-      display:inline-block;
-      background:#4f46e5;
-      color:#fff;
-      padding:12px 24px;
-      border-radius:8px;
-      font-weight:500;
-      margin-top:15px;
-      transition:0.3s;
-    }
-    .btn:hover { background:#3730a3; transform:translateY(-2px); }
-
-    /* --- 页脚 --- */
-    footer { text-align:center; padding:50px 20px; color:#666; font-size:14px; }
-
-    /* --- 响应式 --- */
-    @media(max-width:768px){
-      header h1 { font-size:36px; }
-      section h2 { font-size:26px; }
-      nav { flex-wrap:wrap; gap:15px; }
-    }
-  </style>
+/* --- 响应式 --- */
+@media(max-width:768px){
+  header h1 { font-size:36px; }
+  section h2 { font-size:26px; }
+  nav { flex-wrap:wrap; gap:15px; }
+}
+</style>
 </head>
 <body>
 
-<!-- 导航 -->
+<!-- 固定导航 -->
 <nav>
   <a href="#service">服务</a>
   <a href="#direction">方向</a>
-  <a href="#price">价格</a>
   <a href="#contact">联系</a>
 </nav>
 
 <header>
   <h1>量子算法咨询与定制开发</h1>
-  <p>面向科研验证、算法探索与工程前期研究，提供 <strong>可运行、可复现、可分析</strong>的量子算法设计与实现服务。</p>
+  <p>面向科研验证、算法探索与工程前期研究，提供 <strong>可运行、可复现、工程化</strong>的量子算法设计与实现服务。</p>
   <div class="hero-box">
     我不提供“量子一定更快”的承诺。<br>
-    我提供的是：<strong>严谨的问题建模、合理的量子算法设计，以及可以实际运行的实现与实验结果。</strong>
+    我提供的是：<strong>严谨的问题建模、合理的量子算法设计，以及可实际运行的工程化实现与实验结果。</strong>
   </div>
 </header>
 
 <section id="service">
   <h2>服务内容</h2>
   <div class="card">
-    <h3>量子算法复现（论文 → 可运行实现）</h3>
+    <h3>量子算法复现（论文 → 可运行实现，倾向工程化）</h3>
+    <p>将学术论文中的量子算法转化为工程化的可运行实现，保证代码模块化、可维护，并适合在量子模拟器或小规模硬件上运行。</p>
     <ul>
       <li>算法结构与电路设计复现</li>
       <li>Hamiltonian / cost function 构建</li>
@@ -156,6 +135,16 @@
       <li>实现路径与风险点说明</li>
     </ul>
   </div>
+  <div class="card">
+    <h3>不做事项 / 服务边界</h3>
+    <ul>
+      <li>不承诺量子算法一定超越经典算法</li>
+      <li>不做概念宣传或营销包装</li>
+      <li>不承担大规模生产系统开发</li>
+      <li>不处理非量子算法问题</li>
+      <li>超出 Python / Qiskit / 模拟器的需求需另行协商</li>
+    </ul>
+  </div>
 </section>
 
 <section id="direction">
@@ -169,28 +158,6 @@
   </ul>
 </section>
 
-<section id="price">
-  <h2>价格区间（参考）</h2>
-  <table>
-    <tr>
-      <th>服务类型</th>
-      <th>价格</th>
-    </tr>
-    <tr>
-      <td>量子算法复现</td>
-      <td>¥4,000 – ¥8,000 / 项目</td>
-    </tr>
-    <tr>
-      <td>算法定制开发</td>
-      <td>¥8,000 – ¥20,000 / 项目</td>
-    </tr>
-    <tr>
-      <td>技术咨询</td>
-      <td>¥300 – ¥600 / 小时</td>
-    </tr>
-  </table>
-</section>
-
 <section id="contact">
   <h2>联系方式</h2>
   <p>📧 Email：<a href="mailto:yourname@email.com">yourname@email.com</a></p>
@@ -202,6 +169,20 @@
   注：量子计算仍处于研究阶段，本服务目标为算法验证与研究支持，不对商业化性能作保证。
 </footer>
 
+<script>
+// 可选 JS：导航平滑滚动（大部分现代浏览器已支持 scroll-behavior）
+const links = document.querySelectorAll('nav a');
+links.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
 </body>
 </html>
+
+
 
