@@ -2,168 +2,174 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <title>量子算法咨询与定制开发 | 可运行 · 可复现</title>
+  <title>量子算法咨询 | 可运行 · 可复现</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-        content="提供面向科研与工程探索阶段的量子算法咨询、论文复现与定制开发服务，专注可运行、可复现的量子算法实现。" />
+  <meta name="description" content="量子算法咨询、论文复现与定制开发，专注可运行、可复现的量子算法实现。" />
   <style>
+    /* --- 全局 --- */
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                   "Helvetica Neue", Arial, sans-serif;
+      font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
-      background: #ffffff;
-      color: #222;
-      line-height: 1.75;
+      background: #f0f2f5;
+      color: #1e1e2f;
+      line-height: 1.8;
+      scroll-behavior: smooth;
     }
-    header, section, footer {
-      max-width: 920px;
-      margin: auto;
-      padding: 0 20px;
+    a { text-decoration: none; color: inherit; }
+    h1,h2,h3 { margin:0; }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+
+    /* --- 导航 --- */
+    nav {
+      position: fixed;
+      top:0; left:0; right:0;
+      display: flex; justify-content: center; gap: 25px;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      padding: 14px 0;
+      z-index: 1000;
+      font-weight: 500;
     }
+    nav a { color:#1e40af; transition:0.3s; }
+    nav a:hover { color:#4338ca; }
+
+    /* --- 头部 --- */
     header {
-      padding-top: 90px;
-      padding-bottom: 60px;
+      text-align: center;
+      padding: 140px 20px 80px;
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #fff;
     }
-    h1 {
-      font-size: 38px;
-      margin-bottom: 20px;
+    header h1 { font-size: 48px; margin-bottom: 20px; }
+    header p { font-size: 18px; max-width: 700px; margin:auto; line-height:1.6; }
+
+    .hero-box {
+      background: rgba(255,255,255,0.1);
+      padding: 22px 28px;
+      margin-top:30px;
+      border-left: 6px solid #fff;
+      border-radius: 8px;
+      font-size:16px;
     }
-    h2 {
-      font-size: 28px;
-      margin-top: 70px;
+
+    /* --- 分区 --- */
+    section {
+      max-width: 960px;
+      margin:auto;
+      padding: 80px 20px 60px;
     }
-    h3 {
-      font-size: 20px;
-      margin-top: 30px;
+    section h2 { font-size:32px; color:#1e3a8a; margin-bottom:25px; }
+
+    /* --- 卡片 --- */
+    .card {
+      background:#fff;
+      border-radius:10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      padding: 25px 28px;
+      margin-bottom:25px;
+      transition: transform 0.3s, box-shadow 0.3s;
     }
-    p {
-      max-width: 780px;
-      font-size: 16px;
-    }
-    ul, ol {
-      max-width: 780px;
-    }
-    li {
-      margin-bottom: 8px;
-    }
-    .box {
-      background: #f6f8fa;
-      padding: 22px;
-      margin: 30px 0;
-      border-left: 4px solid #000;
-    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+
+    /* --- 表格 --- */
     table {
       border-collapse: collapse;
-      margin-top: 20px;
-      max-width: 780px;
+      width: 100%;
+      background:#fff;
+      border-radius: 10px;
+      overflow:hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-top:20px;
     }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 12px;
-      text-align: left;
+    th, td { padding:12px; text-align:left; border-bottom:1px solid #ddd; }
+    th { background:#4338ca; color:#fff; }
+
+    /* --- 按钮 --- */
+    .btn {
+      display:inline-block;
+      background:#4f46e5;
+      color:#fff;
+      padding:12px 24px;
+      border-radius:8px;
+      font-weight:500;
+      margin-top:15px;
+      transition:0.3s;
     }
-    footer {
-      margin-top: 100px;
-      margin-bottom: 40px;
-      color: #666;
-      font-size: 14px;
+    .btn:hover { background:#3730a3; transform:translateY(-2px); }
+
+    /* --- 页脚 --- */
+    footer { text-align:center; padding:50px 20px; color:#666; font-size:14px; }
+
+    /* --- 响应式 --- */
+    @media(max-width:768px){
+      header h1 { font-size:36px; }
+      section h2 { font-size:26px; }
+      nav { flex-wrap:wrap; gap:15px; }
     }
   </style>
 </head>
-
 <body>
+
+<!-- 导航 -->
+<nav>
+  <a href="#service">服务</a>
+  <a href="#direction">方向</a>
+  <a href="#price">价格</a>
+  <a href="#contact">联系</a>
+</nav>
 
 <header>
   <h1>量子算法咨询与定制开发</h1>
-
-  <p>
-    面向<strong>科研验证、算法探索与工程前期研究</strong>，提供
-    <strong>可运行、可复现、可分析</strong>的量子算法设计与实现服务。
-  </p>
-
-  <div class="box">
-    <p>
-      我不提供“量子一定更快”的承诺。  
-      <br />
-      我提供的是：<strong>严谨的问题建模、合理的量子算法设计，以及可以实际运行的实现与实验结果。</strong>
-    </p>
+  <p>面向科研验证、算法探索与工程前期研究，提供 <strong>可运行、可复现、可分析</strong>的量子算法设计与实现服务。</p>
+  <div class="hero-box">
+    我不提供“量子一定更快”的承诺。<br>
+    我提供的是：<strong>严谨的问题建模、合理的量子算法设计，以及可以实际运行的实现与实验结果。</strong>
   </div>
 </header>
 
-<section>
-  <h2>服务定位</h2>
-  <p>
-    本服务定位于<strong>量子算法的研究与验证阶段</strong>，适合以下场景：
-  </p>
-  <ul>
-    <li>需要将论文中的量子算法复现为可运行代码</li>
-    <li>希望探索某一问题是否适合量子算法建模</li>
-    <li>需要构建量子算法 PoC（Proof of Concept）</li>
-    <li>希望在模拟器层面对算法性能与限制进行评估</li>
-  </ul>
-</section>
-
-<section>
+<section id="service">
   <h2>服务内容</h2>
-
-  <h3>1. 量子算法复现（论文 → 可运行实现）</h3>
-  <p>
-    将学术论文中的量子算法，从理论描述完整转化为工程可运行实现，
-    并在量子模拟器上进行实验验证。
-  </p>
-  <ul>
-    <li>算法结构与电路设计复现</li>
-    <li>Hamiltonian / cost function 构建</li>
-    <li>参数优化流程实现（如 VQE 类方法）</li>
-    <li>实验结果整理与分析说明</li>
-  </ul>
-
-  <h3>2. 量子算法定制设计（问题 → 算法）</h3>
-  <p>
-    针对具体问题，分析其计算结构与约束条件，
-    并评估是否适合使用量子算法建模。
-  </p>
-  <ul>
-    <li>问题抽象与数学建模</li>
-    <li>量子算法选型与设计思路</li>
-    <li>电路结构与资源需求分析</li>
-    <li>最小可运行 Demo（PoC）实现</li>
-  </ul>
-
-  <h3>3. 量子算法技术咨询（按小时）</h3>
-  <p>
-    提供偏<strong>技术判断与路线选择</strong>的咨询服务，
-    适用于前期决策与方案评估。
-  </p>
-  <ul>
-    <li>量子 vs 经典方法对比分析</li>
-    <li>算法可行性与限制讨论</li>
-    <li>实现路径与风险点说明</li>
-  </ul>
+  <div class="card">
+    <h3>量子算法复现（论文 → 可运行实现）</h3>
+    <ul>
+      <li>算法结构与电路设计复现</li>
+      <li>Hamiltonian / cost function 构建</li>
+      <li>参数优化流程实现（如 VQE 类方法）</li>
+      <li>实验结果整理与分析说明</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>量子算法定制设计（问题 → 算法）</h3>
+    <ul>
+      <li>问题抽象与数学建模</li>
+      <li>量子算法选型与设计思路</li>
+      <li>电路结构与资源需求分析</li>
+      <li>最小可运行 Demo（PoC）实现</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>量子算法技术咨询（按小时）</h3>
+    <ul>
+      <li>量子 vs 经典方法对比分析</li>
+      <li>算法可行性与限制讨论</li>
+      <li>实现路径与风险点说明</li>
+    </ul>
+  </div>
 </section>
 
-<section>
+<section id="direction">
   <h2>算法与技术方向</h2>
   <ul>
     <li>变分量子算法（VQE 及其变体）</li>
-    <li>量子优化与搜索算法（如 Grover Adaptive Search）</li>
+    <li>量子优化与搜索算法（Grover Adaptive Search）</li>
     <li>生物信息与序列问题的量子建模</li>
     <li>量子算法模拟（statevector / sampling）</li>
     <li>量子电路深度、qubit 数与噪声影响分析</li>
   </ul>
 </section>
 
-<section>
-  <h2>技术栈与交付形式</h2>
-  <ul>
-    <li>Python</li>
-    <li>Qiskit</li>
-    <li>Jupyter Notebook / Python Scripts</li>
-    <li>结构化实验代码与说明文档</li>
-  </ul>
-</section>
-
-<section>
+<section id="price">
   <h2>价格区间（参考）</h2>
   <table>
     <tr>
@@ -185,41 +191,17 @@
   </table>
 </section>
 
-<section>
-  <h2>合作流程</h2>
-  <ol>
-    <li>描述问题背景与目标</li>
-    <li>确认技术范围与交付内容</li>
-    <li>评估周期与报价</li>
-    <li>实施与阶段性沟通</li>
-    <li>最终交付与说明</li>
-  </ol>
-</section>
-
-<section>
-  <h2>不适合的需求</h2>
-  <ul>
-    <li>纯市场宣传或概念展示</li>
-    <li>保证量子算法商业性能超越经典算法</li>
-    <li>已进入大规模生产阶段的系统开发</li>
-  </ul>
-</section>
-
-<section>
+<section id="contact">
   <h2>联系方式</h2>
-  <p>
-    📧 Email：yourname@email.com  
-    <br />
-    🌐 GitHub / Website：your-link
-  </p>
+  <p>📧 Email：<a href="mailto:yourname@email.com">yourname@email.com</a></p>
+  <p>🌐 GitHub / Website：<a href="https://github.com/your-link" target="_blank">your-link</a></p>
+  <a class="btn" href="mailto:yourname@email.com">立即联系</a>
 </section>
 
 <footer>
-  <p>
-    注：量子计算仍处于研究阶段，本服务目标为算法验证与研究支持，
-    不对商业化性能作保证。
-  </p>
+  注：量子计算仍处于研究阶段，本服务目标为算法验证与研究支持，不对商业化性能作保证。
 </footer>
 
 </body>
 </html>
+
